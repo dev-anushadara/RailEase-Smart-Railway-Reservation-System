@@ -1,6 +1,9 @@
 const configuredApiRoot = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '')
+const apiHost = configuredApiRoot?.split('/')[0]
 const configuredApiUrl = configuredApiRoot
-  ? (/^https?:\/\//i.test(configuredApiRoot) ? configuredApiRoot : `https://${configuredApiRoot}`)
+  ? (/^https?:\/\//i.test(configuredApiRoot)
+    ? configuredApiRoot
+    : `https://${apiHost}${apiHost && !apiHost.includes('.') ? '.onrender.com' : ''}${configuredApiRoot.slice(apiHost?.length ?? 0)}`)
   : ''
 const API_ROOT = configuredApiUrl
   ? (configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`)

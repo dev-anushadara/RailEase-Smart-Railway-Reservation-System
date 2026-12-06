@@ -22,12 +22,12 @@ services:
         fromService:
           type: web
           name: railease-web
-          property: url
+          property: host
       - key: CSRF_TRUSTED_ORIGINS
         fromService:
           type: web
           name: railease-web
-          property: url
+          property: host
 
   - type: web
     name: railease-web
@@ -40,7 +40,7 @@ services:
         fromService:
           type: web
           name: railease-api
-          property: url
+          property: host
 
 databases:
   - name: railease-db

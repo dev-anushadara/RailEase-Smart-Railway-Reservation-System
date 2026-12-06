@@ -44,13 +44,16 @@ if render_hostname and render_hostname not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(render_hostname)
 
 
+def normalize_origin(origin):
+    if origin.startswith(('http://', 'https://')):
+        return origin
+    hostname = origin if '.' in origin else f'{origin}.onrender.com'
+    return f'https://{hostname}'
+
+
 def configured_origins(environment_variable, default):
     values = os.getenv(environment_variable, default).split(',')
-    return [
-        origin if origin.startswith(('http://', 'https://')) else f'https://{origin}'
-        for value in values
-        if (origin := value.strip())
-    ]
+    return [normalize_origin(origin) for value in values if (origin := value.strip())]
 
 
 # Application definition
