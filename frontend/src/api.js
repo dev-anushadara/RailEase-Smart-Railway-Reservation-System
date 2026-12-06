@@ -1,4 +1,10 @@
-const API_ROOT = '/api'
+const configuredApiRoot = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '')
+const configuredApiUrl = configuredApiRoot
+  ? (/^https?:\/\//i.test(configuredApiRoot) ? configuredApiRoot : `https://${configuredApiRoot}`)
+  : ''
+const API_ROOT = configuredApiUrl
+  ? (configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`)
+  : '/api'
 
 export function saveAuthTokens(tokens) {
   sessionStorage.setItem('accessToken', tokens.access)

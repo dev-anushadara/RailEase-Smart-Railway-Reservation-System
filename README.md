@@ -21,7 +21,7 @@ RailEase is a full-stack railway booking prototype with a React frontend and a D
 | Frontend | React, Vite, CSS |
 | Backend | Python, Django, Django REST Framework |
 | Authentication | JSON Web Tokens (SimpleJWT) |
-| Database | SQLite for local development; MySQL is configurable |
+| Database | SQLite locally; PostgreSQL on Render; MySQL is configurable |
 
 ## Project layout
 
@@ -106,6 +106,17 @@ npm run build
 | `GET`, `DELETE` | `/api/bookings/<id>/` | Owner only | View or cancel one of the user's bookings |
 
 Booking endpoints require `Authorization: Bearer <access-token>`. Search dates use `YYYY-MM-DD`; class codes include `1A`, `2A`, `3A`, `SL`, and `CC`.
+
+## Deploy on Render
+
+The root [`render.yaml`](./render.yaml) Blueprint defines a Django API, React static site, and PostgreSQL database. To deploy:
+
+1. Push the `main` branch to GitHub.
+2. Sign in to [Render](https://dashboard.render.com), choose **New → Blueprint**, and select this GitHub repository.
+3. Review the services and environment settings from `render.yaml`, then apply the Blueprint.
+4. Wait for the API, database, and static site deploys to finish. Open the `railease-web` URL shown in the Render dashboard.
+
+The Blueprint uses Render's free plans. Free web services can sleep after inactivity, and free PostgreSQL databases expire after 30 days. This is suitable only for a temporary demo; upgrade to a persistent paid database before relying on stored accounts or bookings.
 
 ## Production and data limitations
 
